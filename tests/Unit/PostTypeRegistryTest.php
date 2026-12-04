@@ -51,6 +51,15 @@ class PostTypeRegistryTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_menu_links_require_both_opt_in_and_a_url_definition(): void
+    {
+        $registry = new \JobMetric\Post\Support\PostTypeRegistry;
+        $type = $registry->register('article', ['menu-link' => true]);
+        self::assertFalse($type->hasMenuLink());
+        self::assertTrue($type->url('articles')->hasMenuLink());
+        self::assertFalse($type->menuLink(false)->hasMenuLink());
+    }
+
     public function test_post_type_builder_registers_capabilities(): void
     {
         $registry = new PostTypeRegistry;

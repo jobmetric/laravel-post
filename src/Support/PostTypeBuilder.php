@@ -62,6 +62,7 @@ class PostTypeBuilder
             'password' => ['password', 'boolean'],
             'taxonomy-types' => ['taxonomyTypes', 'array'],
             'url' => ['url', 'string'],
+            'menu-link' => ['menuLink', 'boolean'],
             'comments' => ['comments', 'boolean'],
             'workflow' => ['workflow', 'string'],
             'filters' => ['filters', 'array'],

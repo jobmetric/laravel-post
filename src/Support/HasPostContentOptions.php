@@ -195,6 +195,28 @@ trait HasPostContentOptions
     }
 
     /**
+     * Opt this type into website menu destination selection.
+     *
+     * @param bool $enabled
+     *
+     * @return static
+     */
+    public function menuLink(bool $enabled = true): static
+    {
+        return $this->option('menu-link', $enabled);
+    }
+
+    /**
+     * Determine whether the type opted in and supplies a URL definition.
+     *
+     * @return bool
+     */
+    public function hasMenuLink(): bool
+    {
+        return $this->hasUrl() && $this->getTypeParam('menu-link', false) === true;
+    }
+
+    /**
      * Return the configured website path prefix.
      *
      * @param string $default

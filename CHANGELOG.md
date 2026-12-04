@@ -1,3 +1,7 @@
+# v1.5.0
+
+- Add opt-in `menuLink()` and `hasMenuLink()` for post types with URL definitions.
+
 # v1.4.2
 
 - Add the fluent `allowedStatuses()` post-type option and `getAllowedStatuses()` accessor.
